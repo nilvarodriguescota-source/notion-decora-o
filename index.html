@@ -214,8 +214,9 @@ h2 a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underlin
 
 <div class="wrap" id="wrap">
 
+  <div id="head" style="position:relative">
   <!-- decorações do topo -->
-  <div class="deco hide-sm" style="right:40px;top:-6px;width:118px">
+  <div class="deco hide-sm" style="right:6px;top:-6px;width:118px">
     <svg viewBox="0 0 130 70">
       <use href="#sp" x="2" y="22" width="12" height="12" fill="#E9C79F"/>
       <use href="#sp" x="114" y="8" width="10" height="10" fill="#E9C79F"/>
@@ -231,6 +232,7 @@ h2 a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underlin
 
   <div class="tagline">⋆.⊹ oh wait! i’m becoming everything i once wanted to be! ⊹.⋆</div>
   <div class="divider"><i></i><span>❀</span><i></i><span>✧</span><i></i><span>❀</span><i></i></div>
+  </div>
 
   <div class="grid">
 
@@ -351,7 +353,7 @@ h2 a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underlin
         <div id="mis"></div>
       </div>
 
-      <div class="card white">
+      <div class="card white" id="proxCard">
         <h2><span class="e">📅</span><a target="_blank" rel="noopener" href="https://app.notion.com/p/25411e1891568346b4c3815e3ced740b">Próximos 7 Dias</a></h2>
         <div id="prox"></div>
       </div>
@@ -726,12 +728,48 @@ setInterval(() => {
 
 /* ---------- início ---------- */
 renderMissao(); renderProx(); renderRot(); renderCnt(); renderCal(); pDraw();
-/* cabe inteiro no bloco do Notion, sem rolagem: ocupa a largura e encolhe se o bloco for baixo */
+/* ---------- seções separadas (um bloco do Notion para cada) ---------- */
+const SEC = "__SEC__".startsWith("__") ? (new URLSearchParams(location.search).get("s") || "") : "__SEC__";
+const SECS = {
+  cabecalho: ["#head", 1200, "8px 0 0 0"],
+  navegacao: [".nav", 241, "30px 30px 30px 50px"],
+  pomodoro: ["#pomo", 241, "30px 30px 34px 46px"],
+  lofi: ["#lofi", 241, "12px 30px 18px 46px"],
+  missao: [".mis", 573, "16px 30px 18px 24px"],
+  proximos: ["#proxCard", 573, "12px 24px 14px 24px"],
+  rotina: ["#rot", 573, "12px 30px 32px 40px"],
+  contador: [".col-right", 264, "34px 34px 70px 26px"],
+  calendario: [".cal", 859, "12px 40px 34px 20px"]
+};
+let SOLO = null;
+if (SECS[SEC]) {
+  const [sel, w, pad] = SECS[SEC];
+  const el = document.querySelector(sel);
+  SOLO = document.createElement("div");
+  SOLO.id = "solo";
+  SOLO.style.cssText = `width:${w + 0}px;padding:${pad};box-sizing:content-box;position:relative`;
+  el.style.width = "100%";
+  SOLO.appendChild(el);
+  document.getElementById("wrap").style.display = "none";
+  document.body.style.width = "auto";
+  document.body.style.display = "flex";
+  document.body.style.justifyContent = "center";
+  document.body.appendChild(SOLO);
+  document.title = "The Classroom · " + SEC;
+  renderProx();
+}
+/* cabe inteiro no bloco do Notion, sem rolagem */
 function fitZoom() {
+  const W = document.documentElement.clientWidth, H = window.innerHeight;
+  if (SOLO) {
+    SOLO.style.zoom = 1;
+    const w = SOLO.offsetWidth, h = SOLO.offsetHeight;
+    SOLO.style.zoom = Math.max(0.2, Math.min(W / w, H / h, 2));
+    return;
+  }
   const b = document.body;
   b.style.zoom = 1;
   const h = b.scrollHeight;
-  const W = document.documentElement.clientWidth, H = window.innerHeight;
   b.style.zoom = Math.max(0.2, Math.min(W / 1200, H / h, 1.8));
 }
 fitZoom();

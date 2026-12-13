@@ -1,8 +1,17 @@
 # notion-decoração
 
-Painel **The Classroom** para o Notion.
+Painel **The Classroom** para o Notion, separado em seções (um bloco de Embed para cada).
 
-- `index.html` — painel completo (Navigation, Missão de Hoje, Próximos 7 Dias, Rotina de Hoje, Contador de Questões, Pomodoro, Lofi Study Room e Calendário), com as decorações.
-- `pomodoro/` — pomodoro sozinho.
+| Seção | Link |
+|---|---|
+| Cabeçalho | `/cabecalho/` |
+| Navigation | `/navegacao/` |
+| Pomodoro | `/pomodoro/` |
+| Lofi Study Room | `/lofi/` |
+| Missão de Hoje | `/missao/` |
+| Próximos 7 Dias | `/proximos/` |
+| Rotina de Hoje | `/rotina/` |
+| Contador de Questões | `/contador/` |
+| Calendário | `/calendario/` |
 
-Para usar: cole o link no Notion e escolha **Embed**.
+A raiz (`/`) mostra o painel inteiro. Cada seção se ajusta ao tamanho do bloco, sem rolagem.
