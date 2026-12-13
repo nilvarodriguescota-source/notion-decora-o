@@ -18,6 +18,8 @@
 }
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
+html{overflow:hidden;background:#fff}
+body{width:1200px;margin:0 auto}
 body{
   font-family:"Nunito",ui-rounded,"Segoe UI",system-ui,sans-serif; color:var(--ink); font-size:13.5px; line-height:1.45;
   background:#fff;
@@ -175,12 +177,12 @@ h2 a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underlin
 
 .foot{margin-top:14px;text-align:center;font-size:11px;color:#B3A08F;font-style:italic}
 
-@media (max-width:1000px){
+@media (max-width:1px){
   .grid{grid-template-columns:minmax(210px,34%) minmax(0,1fr);grid-template-areas:"left mid" "right mid" "cal cal"}
   .sticky{bottom:-24px;right:-18px}
   .cal{margin-top:34px}
 }
-@media (max-width:700px){
+@media (max-width:1px){
   .grid{grid-template-columns:1fr;grid-template-areas:"left" "mid" "right" "cal"}
   .wrap{padding:10px 16px 30px}
   .hide-sm{display:none}
@@ -493,7 +495,7 @@ function renderProx() {
   const rows = D.agenda.filter(a => a[2] >= TK && a[2] <= end && a[4] !== "Feito").slice(0, 6);
   const el = document.getElementById("prox");
   if (!rows.length) { el.innerHTML = `<div class="empty">Nada marcado nos próximos 7 dias ✨</div>`; return; }
-  const narrow = el.clientWidth < 600;
+  const narrow = el.clientWidth < 500;
   el.innerHTML = `<table class="tbl"><colgroup><col><col style="width:${narrow ? 74 : 84}px"><col style="width:${narrow ? 96 : 104}px"><col style="width:${narrow ? 84 : 90}px">${narrow ? "" : '<col style="width:70px">'}</colgroup>
   <thead><tr><th>Aa Nome</th><th>📅 Data</th><th>🏷️ Tipo</th><th>◎ Status</th>${narrow ? "" : "<th>≡ Tamanho</th>"}</tr></thead><tbody>` +
     rows.map(([id, n, d, t, s, z, o]) => {
@@ -724,10 +726,18 @@ setInterval(() => {
 
 /* ---------- início ---------- */
 renderMissao(); renderProx(); renderRot(); renderCnt(); renderCal(); pDraw();
-/* ocupa a largura toda do bloco do Notion, mantendo o desenho igual */
-function fitZoom() { const w = document.documentElement.clientWidth; document.body.style.zoom = w > 1200 ? Math.min(w / 1200, 1.8) : 1; }
+/* cabe inteiro no bloco do Notion, sem rolagem: ocupa a largura e encolhe se o bloco for baixo */
+function fitZoom() {
+  const b = document.body;
+  b.style.zoom = 1;
+  const h = b.scrollHeight;
+  const W = document.documentElement.clientWidth, H = window.innerHeight;
+  b.style.zoom = Math.max(0.2, Math.min(W / 1200, H / h, 1.8));
+}
 fitZoom();
-let rzT; window.addEventListener("resize", () => { fitZoom(); clearTimeout(rzT); rzT = setTimeout(renderProx, 150); });
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitZoom);
+document.addEventListener("click", () => setTimeout(fitZoom, 30));
+let rzT; window.addEventListener("resize", () => { clearTimeout(rzT); rzT = setTimeout(fitZoom, 60); });
 document.getElementById("foot").textContent = `⋆ dados do Notion de ${SNAP} · para atualizar o painel, peça ao Claude ⋆`;
 </script>
 </body>
