@@ -498,13 +498,14 @@ function renderProx() {
   const rows = D.agenda.filter(a => a[2] >= TK && a[2] <= end && a[4] !== "Feito").slice(0, 6);
   const el = document.getElementById("prox");
   if (!rows.length) { el.innerHTML = `<div class="empty">Nada marcado nos próximos 7 dias ✨</div>`; return; }
-  el.innerHTML = `<table class="tbl"><colgroup><col><col style="width:84px"><col style="width:104px"><col style="width:90px"><col style="width:70px"></colgroup>
-  <thead><tr><th>Aa Nome</th><th>📅 Data</th><th>🏷️ Tipo</th><th>◎ Status</th><th>≡ Tamanho</th></tr></thead><tbody>` +
+  const narrow = el.clientWidth < 600;
+  el.innerHTML = `<table class="tbl"><colgroup><col><col style="width:${narrow ? 74 : 84}px"><col style="width:${narrow ? 96 : 104}px"><col style="width:${narrow ? 84 : 90}px">${narrow ? "" : '<col style="width:70px">'}</colgroup>
+  <thead><tr><th>Aa Nome</th><th>📅 Data</th><th>🏷️ Tipo</th><th>◎ Status</th>${narrow ? "" : "<th>≡ Tamanho</th>"}</tr></thead><tbody>` +
     rows.map(([id, n, d, t, s, z, o]) => {
       const [tc, tt] = TIPO[t] || ["c-gy", t || "—"];
       return `<tr><td class="n"><a target="_blank" rel="noopener" href="${NB + id}">${esc(n)}</a>${o ? `<span class="ob">${linkify(o)}</span>` : ""}</td><td>${relDay(d)}</td>
       <td><span class="chip ${tc}">${esc(tt)}</span></td><td><span class="chip ${ST2[s] || "c-or"}"><span class="dot"></span>${esc(s || "A fazer")}</span></td>
-      <td>${esc(z || "—")}</td></tr>`;
+      ${narrow ? "" : `<td>${esc(z || "—")}</td>`}</tr>`;
     }).join("") + `</tbody></table>`;
 }
 
@@ -728,6 +729,7 @@ setInterval(() => {
 
 /* ---------- início ---------- */
 renderMissao(); renderProx(); renderRot(); renderCnt(); renderCal(); pDraw();
+let rzT; window.addEventListener("resize", () => { clearTimeout(rzT); rzT = setTimeout(renderProx, 150); });
 document.getElementById("foot").textContent = `⋆ dados do Notion de ${SNAP} · para atualizar o painel, peça ao Claude ⋆`;
 </script>
 </body>
