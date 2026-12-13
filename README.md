@@ -1,7 +1,8 @@
 # notion-decoração
 
-Widgets para o painel **The Classroom** no Notion.
+Painel **The Classroom** para o Notion.
 
-- `pomodoro/` — pomodoro funcional (Session / Break, ajustes de tempo, som ao terminar), com gatinho, vasinho e cogumelos.
+- `index.html` — painel completo (Navigation, Missão de Hoje, Próximos 7 Dias, Rotina de Hoje, Contador de Questões, Pomodoro, Lofi Study Room e Calendário), com as decorações.
+- `pomodoro/` — pomodoro sozinho.
 
-Para usar: cole o link do widget no Notion e escolha **Embed**.
+Para usar: cole o link no Notion e escolha **Embed**.
