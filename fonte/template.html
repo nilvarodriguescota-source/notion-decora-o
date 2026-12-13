@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Classroom</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=DM+Mono:wght@500&family=Nunito:wght@400;700&family=Playfair+Display:ital,wght@1,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FFFCF6; --ink:#4A3A30; --soft:#8C7868; --head:#3B2A20; --line:#EFE5DA;
+  --peach:rgba(252,231,213,.80); --peachB:rgba(234,200,172,.55); --white:rgba(255,255,255,.86);
+  --orange:#E98E62; --dark:#3B2A20;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+html{overflow:hidden;background:#fff}
+body{width:1200px;margin:0 auto}
+body{
+  font-family:"Nunito",ui-rounded,"Segoe UI",system-ui,sans-serif; color:var(--ink); font-size:13.5px; line-height:1.45;
+  background:#fff;
+  overflow-x:hidden;
+}
+a{color:inherit;text-decoration:none}
+.wrap{position:relative;max-width:1200px;margin:0 auto;padding:10px 34px 34px 44px}
+.deco{position:absolute;pointer-events:none;z-index:3}
+.deco svg{display:block;width:100%;height:auto;overflow:visible}
+
+/* topo */
+.tagline{font-style:italic;color:#7C6A5C;font-size:14.5px;letter-spacing:.2px;margin:2px 0 6px 6px}
+.divider{display:flex;align-items:center;justify-content:center;gap:10px;color:#B99A7C;margin:2px 0 18px;font-size:15px}
+.divider i{display:block;width:64px;height:1.4px;background:#CDB59C;border-radius:2px}
+
+/* grade */
+.grid{display:grid;grid-template-columns:minmax(222px,21.5%) minmax(0,1fr) minmax(232px,23.5%);grid-template-areas:"left mid right" "left cal cal";gap:22px 22px;align-items:start}
+.col-left{grid-area:left;display:flex;flex-direction:column;gap:16px}
+.col-mid{grid-area:mid;display:flex;flex-direction:column;gap:18px}
+.col-right{grid-area:right;position:relative;min-width:0}
+.cnt h2{font-size:18.5px;white-space:nowrap}
+.cal{grid-area:cal}
+
+.card{position:relative;border-radius:14px;padding:16px 18px;box-shadow:0 3px 14px rgba(150,105,70,.08);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}
+.peach{background:var(--peach);border:1px solid var(--peachB)}
+.white{background:var(--white);border:1px solid var(--line)}
+h2{font-family:"Playfair Display",Georgia,"Times New Roman",serif;font-style:italic;font-weight:700;color:var(--head);font-size:21px;line-height:1.2;margin:0 0 12px;display:flex;align-items:center;gap:8px;letter-spacing:.1px}
+h2 .e{font-style:normal;font-size:17px;filter:saturate(.9)}
+h2 a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+
+.tape{position:absolute;z-index:4;width:54px;height:17px;opacity:.9;
+  background:repeating-linear-gradient(135deg,rgba(236,196,160,.85) 0 6px,rgba(248,222,196,.85) 6px 12px);
+  clip-path:polygon(0 8%,6% 0,12% 10%,18% 0,82% 0,88% 10%,94% 0,100% 8%,100% 92%,94% 100%,88% 90%,82% 100%,18% 100%,12% 90%,6% 100%,0 92%);
+  box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.tape.mint{background:repeating-linear-gradient(135deg,rgba(203,224,196,.9) 0 6px,rgba(226,238,218,.9) 6px 12px)}
+.tape.dots{background:radial-gradient(circle,rgba(233,142,98,.55) 1.4px,transparent 1.6px) 0 0/7px 7px,rgba(250,226,206,.9)}
+
+/* navegação */
+.nav ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.nav li{display:flex;align-items:center;gap:7px}
+.nav li .b{color:#B08C70;font-size:13px}
+.nav a{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.72);border:1px solid rgba(232,210,190,.7);border-radius:8px;padding:3px 9px 3px 6px;font-weight:700;font-size:13px;color:#4A3A30;transition:transform .15s,background .15s}
+.nav a:hover{transform:translateX(2px);background:#fff}
+.nav a .i{font-size:12.5px}
+.nav a .t{font-size:12px}
+
+/* pomodoro */
+.pomo h2{font-size:20px}
+.pbox{background:#FFFDF9;border:2px solid var(--dark);border-radius:16px;box-shadow:4px 4px 0 #E79A75;padding:12px 12px 10px}
+.screen{border:2px solid var(--dark);border-radius:14px;background:#fff;text-align:center;font-family:"DM Mono",ui-monospace,Menlo,monospace;font-weight:500;font-size:40px;letter-spacing:1px;color:var(--dark);padding:6px 0 4px;box-shadow:inset 0 -3px 0 rgba(0,0,0,.05)}
+.prow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:10px 0 10px}
+.mode{border:2px solid var(--dark);border-radius:10px;padding:3px 0;font-weight:700;font-size:14px;flex:1;text-align:center;background:#fff}
+.rbtn{width:32px;height:32px;border-radius:50%;border:2px solid var(--dark);background:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:2px 2px 0 var(--dark);padding:0}
+.rbtn:active{transform:translate(2px,2px);box-shadow:none}
+.rbtn svg{width:14px;height:14px}
+.lens{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.len{border:2px solid var(--dark);border-radius:10px;background:#fff;text-align:center;padding:4px 2px 5px}
+.len small{display:block;font-size:9.5px;font-weight:700;color:var(--dark);white-space:nowrap}
+.len b{display:block;font-family:"DM Mono",monospace;font-size:20px;line-height:1.1;color:var(--dark)}
+.len .ar{display:flex;justify-content:center;gap:6px;margin-top:2px}
+.len button{width:22px;height:22px;border-radius:50%;border:1.6px solid var(--dark);background:#fff;font-size:11px;line-height:1;cursor:pointer;padding:0;color:var(--dark)}
+.len button:hover,.rbtn:hover{background:#FFF1E6}
+.check{display:flex;align-items:center;gap:6px;margin-top:10px;font-size:11px;cursor:pointer;user-select:none}
+.check .bx{width:15px;height:15px;border-radius:4px;border:1.6px solid #6E9E5A;display:grid;place-items:center;background:#6E9E5A;color:#fff;font-size:10px;flex:none}
+.check.off .bx{background:#fff;color:transparent}
+.pomo.running .screen{color:#C8643A}
+
+/* lofi */
+.lofi{padding:12px 14px}
+.lofi .top{display:flex;align-items:center;gap:10px}
+.lofi .hp{font-size:24px}
+.lofi .tt{flex:1;min-width:0}
+.lofi .tt b{display:block;font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:15px;color:var(--head)}
+.lofi .tt span{font-size:11px;color:var(--soft)}
+.lofi .note{font-size:16px;color:#A88A70}
+.lofi .ctl{display:flex;align-items:center;gap:8px;margin-top:8px}
+.lofi .pl{width:26px;height:26px;border-radius:50%;border:none;background:var(--dark);color:#fff;display:grid;place-items:center;cursor:pointer;padding:0}
+.lofi .pl svg{width:11px;height:11px}
+.bar{flex:1;height:4px;border-radius:4px;background:#EADCCF;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#E98E62,#F2B48F);border-radius:4px;transition:width .4s linear}
+.vol{width:58px;accent-color:#C9805C;height:14px}
+.lofi.playing .note{animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-3px) rotate(-8deg)}}
+
+/* missão */
+.mis ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px;max-width:calc(100% - 92px)}
+.mis li{display:flex;gap:9px}
+.mis .st{color:#3B2A20;font-size:12px;line-height:20px}
+.mis .lh{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-weight:700}
+.mis .ld{font-size:12px;color:#7A6658;margin-top:1px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;cursor:pointer}
+.mis .ld.open{-webkit-line-clamp:unset}
+.mis .mt{font-size:12px;color:#8C7868;margin:-6px 0 10px;font-style:italic}
+.mis .mt .when{font-style:normal;font-weight:700;background:#fff;border:1px solid #EBCDB4;border-radius:20px;padding:0 8px;margin-right:6px;color:#B0603A;font-size:11px}
+.chip{display:inline-flex;align-items:center;gap:4px;border-radius:6px;padding:1px 7px;font-size:11.5px;font-weight:700;white-space:nowrap;line-height:18px}
+.c-or{background:#FBDDC4;color:#9E5228}.c-gr{background:#DCEBD3;color:#43663A}.c-ye{background:#F8EAC2;color:#836316}
+.c-re{background:#F6D5CF;color:#9B3B2E}.c-bl{background:#DDE8F7;color:#3D5C8C}.c-gy{background:#ECE7E2;color:#6B625B}.c-pu{background:#E9E0F4;color:#644C8E}
+.chip .dot{width:7px;height:7px;border-radius:50%;background:currentColor;opacity:.75}
+
+/* próximos */
+.tbl{width:100%;border-collapse:collapse;font-size:12.5px;table-layout:fixed}
+.tbl th{font-weight:600;color:#9A8778;text-align:left;font-size:11.5px;padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tbl td{padding:8px 8px;border-bottom:1px solid #F4ECE3;vertical-align:top}
+.tbl tr:last-child td{border-bottom:none}
+.tbl td.n{font-weight:700;color:#3F2F26}
+.tbl td.n a:hover{text-decoration:underline}
+.tbl td .ob{display:block;font-weight:400;font-size:11.5px;color:#8C7868;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tbl td .ob a{color:#8B5A3C;text-decoration:underline;text-decoration-color:#E2C3AC}
+.empty{color:#9A8778;font-style:italic;font-size:12.5px;padding:4px 2px}
+
+/* rotina */
+.rot ul{list-style:disc;margin:0;padding:0 46px 0 18px;display:flex;flex-direction:column;gap:6px}
+.rot li::marker{color:#B08C70}
+.rot .rh{font-weight:700;color:#3F2F26}
+.rot .rd{font-size:12px;color:#7A6658}
+.rot li.now .rh{color:#B3582E}
+.rot li.done{opacity:.55}
+.rot .more{margin-top:8px;font-size:12px;color:#A0694A;cursor:pointer;background:none;border:none;padding:0;font-family:inherit;font-weight:700}
+.rot .all{display:none}
+.rot.open .all{display:list-item}
+.rot .ph{font-size:11px;color:#A08C7C;margin:-6px 0 8px}
+
+/* contador */
+.cnt .tab{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:#5C4A3D;border-bottom:2px solid #3B2A20;padding:0 2px 4px;margin:-2px 0 12px}
+.cg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.mc{display:block;border:1px solid #ECE1D6;border-radius:10px;background:rgba(255,255,255,.92);padding:9px 10px 8px;transition:transform .15s,box-shadow .15s}
+.mc:hover{transform:translateY(-2px);box-shadow:0 4px 10px rgba(150,105,70,.10)}
+.mc .nm{font-weight:700;font-size:12.5px;color:#3F2F26;line-height:1.3;min-height:32px}
+.mc .k{font-size:11.5px;color:#7A6658;line-height:1.4}
+.sq{display:flex;align-items:center;gap:2px;margin-top:5px;font-size:10.5px;color:#7A6658}
+.sq i{width:8px;height:8px;border:1px solid #CDBDAF;border-radius:2px;background:#fff}
+.sq i.f{background:#E98E62;border-color:#E98E62}
+.sq span{margin-left:4px}
+
+.sticky{position:absolute;z-index:5;width:96px;height:92px;background:#F8E3B2;transform:rotate(7deg);box-shadow:2px 5px 10px rgba(120,90,50,.18);padding:22px 8px 6px;font-family:"Caveat",cursive;font-size:19px;line-height:1.05;color:#5A4532;text-align:center}
+.sticky:before{content:"";position:absolute;top:6px;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#F4A090,#D2604D);box-shadow:0 2px 2px rgba(0,0,0,.2)}
+
+/* calendário */
+.calh{display:flex;align-items:center;justify-content:space-between;margin:-2px 0 8px}
+.calh b{font-size:13px;color:#3F2F26}
+.calnav{display:flex;align-items:center;gap:4px}
+.calnav button{border:none;background:none;cursor:pointer;color:#8C7868;font-size:16px;padding:0 6px;font-family:inherit}
+.calnav button.t{font-size:12px;font-weight:700;border:1px solid var(--line);border-radius:6px;padding:2px 8px;background:#fff}
+.cgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.cgrid .wd{font-size:11px;color:#9A8778;text-align:center;padding:5px 0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:rgba(250,242,234,.6)}
+.cday{min-height:72px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:4px 5px;position:relative;background:rgba(255,255,255,.5)}
+.cday.out{background:rgba(246,240,233,.55)}
+.cday.out .dn{opacity:.4}
+.cday .dn{text-align:right;font-size:11.5px;color:#8C7868;margin-bottom:3px}
+.cday.today .dn span{background:#E98E62;color:#fff;border-radius:10px;padding:0 6px;font-weight:700}
+.ev{display:block;background:#fff;border:1px solid #EADFD3;border-left:3px solid #CDBDAF;border-radius:5px;padding:1px 5px;font-size:11px;font-weight:600;color:#4A3A30;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:3px}
+.ev:hover{background:#FFF6EE}
+.ev.Redação{border-left-color:#E5B94F}.ev.Simulado{border-left-color:#E07A5F}.ev.Tarefa{border-left-color:#A8A29E}.ev.Estudo{border-left-color:#8DAF76}
+.ev.mi{border-left-color:#B9A1D6;background:rgba(250,246,255,.9);font-weight:500}
+.mo{font-size:10.5px;color:#9A8778;padding-left:3px}
+
+.foot{margin-top:14px;text-align:center;font-size:11px;color:#B3A08F;font-style:italic}
+
+@media (max-width:1px){
+  .grid{grid-template-columns:minmax(210px,34%) minmax(0,1fr);grid-template-areas:"left mid" "right mid" "cal cal"}
+  .sticky{bottom:-24px;right:-18px}
+  .cal{margin-top:34px}
+}
+@media (max-width:1px){
+  .grid{grid-template-columns:1fr;grid-template-areas:"left" "mid" "right" "cal"}
+  .wrap{padding:10px 16px 30px}
+  .hide-sm{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- sprites (desenhos originais) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="sp" viewBox="0 0 24 24"><path d="M12 0C12.9 8 16 11.1 24 12 16 12.9 12.9 16 12 24 11.1 16 8 12.9 0 12 8 11.1 11.1 8 12 0Z"/></symbol>
+    <symbol id="fl" viewBox="-10 -10 20 20">
+      <g><ellipse cx="0" cy="-4.6" rx="3.3" ry="4.6"/><ellipse cx="0" cy="-4.6" rx="3.3" ry="4.6" transform="rotate(72)"/><ellipse cx="0" cy="-4.6" rx="3.3" ry="4.6" transform="rotate(144)"/><ellipse cx="0" cy="-4.6" rx="3.3" ry="4.6" transform="rotate(216)"/><ellipse cx="0" cy="-4.6" rx="3.3" ry="4.6" transform="rotate(288)"/></g>
+      <circle r="2.3" fill="#F2C46B"/>
+    </symbol>
+    <symbol id="lf" viewBox="0 0 20 40"><path d="M10 0C21 12 19 29 10 40 1 29-1 12 10 0Z"/><path d="M10 4V37" stroke="rgba(255,255,255,.45)" stroke-width="1" fill="none"/></symbol>
+    <symbol id="mush" viewBox="0 0 44 36">
+      <path d="M13 20h7v12c0 2-7 2-7 0z" fill="#F3E4CF" stroke="#D9C2A6" stroke-width=".8"/>
+      <path d="M3 21C3 10 11 4 17 4s14 6 14 17z" fill="#E2725A"/>
+      <circle cx="11" cy="13" r="2.2" fill="#FFF3E6"/><circle cx="20" cy="9" r="1.7" fill="#FFF3E6"/><circle cx="24" cy="16" r="2" fill="#FFF3E6"/>
+      <path d="M30 26h5v7c0 1.5-5 1.5-5 0z" fill="#F3E4CF" stroke="#D9C2A6" stroke-width=".8"/>
+      <path d="M25 27c0-6 4-10 7.5-10S40 21 40 27z" fill="#C98B5E"/>
+      <circle cx="31" cy="22" r="1.3" fill="#FFF3E6"/>
+      <path d="M0 34c8-2 30-2 44 0" stroke="#9DBB86" stroke-width="2" fill="none" stroke-linecap="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="wrap" id="wrap">
+
+  <div id="head" style="position:relative">
+  <!-- decorações do topo -->
+  <div class="deco hide-sm" style="right:6px;top:-6px;width:118px">
+    <svg viewBox="0 0 130 70">
+      <use href="#sp" x="2" y="22" width="12" height="12" fill="#E9C79F"/>
+      <use href="#sp" x="114" y="8" width="10" height="10" fill="#E9C79F"/>
+      <use href="#mush" x="6" y="36" width="36" height="30"/>
+      <g transform="translate(52 6)">
+        <path d="M10 44h26l-3 20H13z" fill="#D98E6B"/><rect x="8" y="40" width="30" height="7" rx="2" fill="#C77B58"/>
+        <g fill="#7FA86B"><use href="#lf" x="9" y="2" width="12" height="26" transform="rotate(-28 15 28)"/><use href="#lf" x="17" y="-4" width="13" height="30"/><use href="#lf" x="24" y="2" width="12" height="26" transform="rotate(30 30 28)"/></g>
+        <g fill="#9CC384"><use href="#lf" x="4" y="14" width="10" height="20" transform="rotate(-55 9 34)"/><use href="#lf" x="31" y="14" width="10" height="20" transform="rotate(55 36 34)"/></g>
+      </g>
+      <use href="#mush" x="98" y="40" width="30" height="25"/>
+    </svg>
+  </div>
+
+  <div class="tagline">⋆.⊹ oh wait! i’m becoming everything i once wanted to be! ⊹.⋆</div>
+  <div class="divider"><i></i><span>❀</span><i></i><span>✧</span><i></i><span>❀</span><i></i></div>
+  </div>
+
+  <div class="grid">
+
+    <!-- ===== coluna esquerda ===== -->
+    <div class="col-left">
+
+      <div class="card peach nav">
+        <!-- galho florido -->
+        <div class="deco hide-sm" style="left:-44px;top:-26px;width:64px">
+          <svg viewBox="0 0 70 120">
+            <path d="M58 118C40 96 30 70 34 46 37 28 46 14 60 2" stroke="#9A775C" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+            <path d="M36 58C24 50 16 44 6 42M38 34C48 30 56 24 64 18" stroke="#9A775C" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+            <g fill="#8DB17A"><use href="#lf" x="40" y="70" width="9" height="18" transform="rotate(40 44 79)"/><use href="#lf" x="20" y="74" width="9" height="18" transform="rotate(-40 24 83)"/><use href="#lf" x="44" y="40" width="8" height="16" transform="rotate(60 48 48)"/></g>
+            <g fill="#F4A9B6"><use href="#fl" x="0" y="34" width="16" height="16"/><use href="#fl" x="52" y="6" width="15" height="15"/><use href="#fl" x="26" y="20" width="14" height="14"/></g>
+            <g fill="#FBD6DC"><use href="#fl" x="14" y="44" width="12" height="12"/><use href="#fl" x="56" y="22" width="11" height="11"/><use href="#fl" x="34" y="2" width="11" height="11"/></g>
+          </svg>
+        </div>
+        <!-- polaroid -->
+        <div class="deco hide-sm" style="left:-40px;top:96px;width:52px;transform:rotate(-9deg);filter:drop-shadow(1px 3px 3px rgba(90,60,40,.22))">
+          <svg viewBox="0 0 60 70">
+            <rect width="60" height="70" rx="2" fill="#FFFDF8"/>
+            <defs><linearGradient id="sky" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#BFE0EE"/><stop offset="1" stop-color="#F3F1DE"/></linearGradient></defs>
+            <rect x="5" y="5" width="50" height="48" fill="url(#sky)"/>
+            <circle cx="42" cy="15" r="5" fill="#FBE3A2"/>
+            <path d="M5 38c10-8 18-9 26-4s16 2 24-4v23H5z" fill="#9CC58A"/>
+            <path d="M5 45c12-6 24-6 50 0v8H5z" fill="#7DAE6E"/>
+            <path d="M16 40v-9" stroke="#7A5C45" stroke-width="1.6"/><circle cx="16" cy="28" r="5.5" fill="#6E9E5A"/>
+            <g fill="#F4A9B6"><circle cx="30" cy="48" r="1.4"/><circle cx="38" cy="47" r="1.4"/><circle cx="46" cy="49" r="1.4"/></g>
+          </svg>
+        </div>
+        <div class="deco hide-sm" style="left:-30px;top:178px;width:24px"><svg viewBox="0 0 24 50"><path d="M12 50V6" stroke="#8DB17A" stroke-width="1.6" fill="none"/><g fill="#8DB17A"><use href="#lf" x="12" y="10" width="8" height="15" transform="rotate(40 16 18)"/><use href="#lf" x="4" y="20" width="8" height="15" transform="rotate(-40 8 28)"/><use href="#lf" x="8" y="0" width="8" height="14"/></g></svg></div>
+        <div class="deco hide-sm" style="left:-22px;top:140px;width:12px"><svg viewBox="0 0 24 24"><use href="#sp" width="24" height="24" fill="#E9C79F"/></svg></div>
+
+        <h2><span class="e">🧭</span>Navigation</h2>
+        <ul id="nav"></ul>
+      </div>
+
+      <div class="card peach pomo" id="pomo">
+        <div class="tape" style="left:-12px;top:-7px;transform:rotate(-24deg)"></div>
+        <div class="tape mint" style="right:-14px;bottom:-6px;transform:rotate(-28deg)"></div>
+        <!-- gatinho dormindo -->
+        <div class="deco" style="right:6px;top:-22px;width:62px">
+          <svg viewBox="0 0 80 44">
+            <path d="M8 40c-6-14 8-26 30-26s36 8 36 22c0 6-6 8-34 8S10 44 8 40z" fill="#BDB6B0"/>
+            <path d="M66 30c8 2 12 8 6 12" stroke="#A59E97" stroke-width="5" fill="none" stroke-linecap="round"/>
+            <circle cx="20" cy="26" r="13" fill="#C9C3BD"/>
+            <path d="M9 19l2-12 8 7zM31 19l-2-12-8 7z" fill="#C9C3BD"/>
+            <path d="M11.5 12l1-3 3 3zM28.5 12l-1-3-3 3z" fill="#F2C4C4"/>
+            <path d="M13 26q3 3 6 0M22 26q3 3 6 0" stroke="#5A4E46" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+            <ellipse cx="20.5" cy="30.5" rx="1.4" ry="1" fill="#E79A9A"/>
+            <circle cx="11" cy="31" r="2.2" fill="#F2C4C4" opacity=".6"/><circle cx="30" cy="31" r="2.2" fill="#F2C4C4" opacity=".6"/>
+            <text x="38" y="12" font-size="9" fill="#9C8A7C" font-family="Georgia" font-style="italic">z</text><text x="45" y="6" font-size="7" fill="#9C8A7C" font-family="Georgia" font-style="italic">z</text>
+          </svg>
+        </div>
+        <h2><span class="e">⏰</span>Pomodoro <span id="pomoTitle">25:00</span></h2>
+        <div class="pbox">
+          <div class="screen" id="screen">25:00</div>
+          <div class="prow">
+            <div class="mode" id="mode">Session</div>
+            <button class="rbtn" id="pPlay" title="iniciar / pausar"><svg viewBox="0 0 14 14" id="pIcon"><path d="M3 1.5l9 5.5-9 5.5z" fill="#3B2A20"/></svg></button>
+            <button class="rbtn" id="pReset" title="reiniciar"><svg viewBox="0 0 16 16"><path d="M13 8a5 5 0 1 1-1.6-3.7" stroke="#3B2A20" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M12.5 1v4h-4" stroke="#3B2A20" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          </div>
+          <div class="lens">
+            <div class="len"><small>Break Length</small><b id="bLen">5</b><div class="ar"><button data-k="b" data-d="1" title="mais">▲</button><button data-k="b" data-d="-1" title="menos">▼</button></div></div>
+            <div class="len"><small>Session Length</small><b id="sLen">25</b><div class="ar"><button data-k="s" data-d="1" title="mais">▲</button><button data-k="s" data-d="-1" title="menos">▼</button></div></div>
+          </div>
+          <div class="check" id="focusCheck"><span class="bx">✓</span>where focus goes, energy flows ✨</div>
+        </div>
+        <!-- vaso no canto -->
+        <div class="deco hide-sm" style="left:-38px;bottom:-26px;width:46px">
+          <svg viewBox="0 0 50 64">
+            <path d="M9 40h32l-4 22H13z" fill="#D98E6B"/><rect x="7" y="36" width="36" height="7" rx="2" fill="#C77B58"/>
+            <g fill="#7FA86B"><use href="#lf" x="16" y="0" width="12" height="28" transform="rotate(-20 22 30)"/><use href="#lf" x="24" y="2" width="12" height="28" transform="rotate(22 30 30)"/></g>
+            <g fill="#A3C98B"><use href="#lf" x="6" y="14" width="10" height="22" transform="rotate(-50 11 36)"/><use href="#lf" x="34" y="14" width="10" height="22" transform="rotate(50 39 36)"/><use href="#lf" x="20" y="10" width="9" height="24"/></g>
+          </svg>
+        </div>
+      </div>
+
+      <div class="card white lofi" id="lofi">
+        <div class="top">
+          <div class="hp">🎧</div>
+          <div class="tt"><b>Lofi Study Room</b><span id="lTime">0:00 / 4:05</span></div>
+          <div class="note">♫</div>
+        </div>
+        <div class="ctl">
+          <button class="pl" id="lPlay" title="tocar / pausar"><svg viewBox="0 0 12 12" id="lIcon"><path d="M2.5 1l8 5-8 5z" fill="#fff"/></svg></button>
+          <div class="bar"><i id="lBar"></i></div>
+          <span style="font-size:12px;color:#8C7868">🔈</span>
+          <input class="vol" id="lVol" type="range" min="0" max="100" value="60" title="volume">
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== coluna do meio ===== -->
+    <div class="col-mid">
+
+      <div class="card peach mis">
+        <div class="tape dots" style="left:-14px;top:-6px;transform:rotate(-22deg)"></div>
+        <div class="tape" style="right:-14px;bottom:-5px;transform:rotate(-24deg)"></div>
+        <!-- flores secas -->
+        <div class="deco hide-sm" style="right:14px;top:10px;width:78px">
+          <svg viewBox="0 0 80 96">
+            <g stroke="#A88B6E" stroke-width="1.3" fill="none" stroke-linecap="round">
+              <path d="M40 96L22 20"/><path d="M40 96L36 10"/><path d="M40 96L52 16"/><path d="M40 96L64 30"/><path d="M40 96L14 40"/><path d="M40 96L70 52"/>
+            </g>
+            <g fill="#8DB17A"><use href="#lf" x="24" y="52" width="7" height="14" transform="rotate(-30 27 59)"/><use href="#lf" x="50" y="56" width="7" height="14" transform="rotate(30 53 63)"/><use href="#lf" x="36" y="40" width="6" height="12"/></g>
+            <g fill="#C9B2DD"><circle cx="22" cy="20" r="2.6"/><circle cx="20" cy="25" r="2.3"/><circle cx="24" cy="15" r="2.1"/><circle cx="21" cy="30" r="2"/></g>
+            <g fill="#F2D27A"><circle cx="36" cy="10" r="3"/><circle cx="33" cy="15" r="2.4"/><circle cx="39" cy="15" r="2.4"/></g>
+            <use href="#fl" x="45" y="8" width="15" height="15" fill="#FFF7EC"/>
+            <use href="#fl" x="58" y="22" width="13" height="13" fill="#F6B7C1"/>
+            <g fill="#E6C9A8"><ellipse cx="14" cy="40" rx="2" ry="3.2"/><ellipse cx="11" cy="45" rx="2" ry="3.2"/><ellipse cx="17" cy="45" rx="2" ry="3.2"/></g>
+            <use href="#fl" x="64" y="44" width="12" height="12" fill="#FBD6DC"/>
+            <path d="M30 80c6 4 14 4 20 0" stroke="#D9A588" stroke-width="3" fill="none" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="deco hide-sm" style="right:96px;top:12px;width:12px"><svg viewBox="0 0 24 24"><use href="#sp" width="24" height="24" fill="#EBC9A2"/></svg></div>
+        <h2><span class="e">🎯</span><a id="misLink" target="_blank" rel="noopener">Missão de Hoje</a></h2>
+        <div id="mis"></div>
+      </div>
+
+      <div class="card white" id="proxCard">
+        <h2><span class="e">📅</span><a target="_blank" rel="noopener" href="https://app.notion.com/p/25411e1891568346b4c3815e3ced740b">Próximos 7 Dias</a></h2>
+        <div id="prox"></div>
+      </div>
+
+      <div class="card peach rot" id="rot">
+        <!-- cogumelos (no lugar dos bichinhos) -->
+        <div class="deco hide-sm" style="left:-34px;top:64px;width:34px"><svg viewBox="0 0 44 36"><use href="#mush" width="44" height="36"/></svg></div>
+        <!-- xícara -->
+        <div class="deco hide-sm" style="right:-22px;bottom:-24px;width:60px">
+          <svg viewBox="0 0 64 50">
+            <path d="M24 10c-3-4 3-6 0-10M32 11c-3-4 3-6 0-10" stroke="#CDBBAA" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+            <ellipse cx="30" cy="44" rx="27" ry="5" fill="#F1E2D3" stroke="#DCC6B1"/>
+            <path d="M12 18h36l-3 18c-1 6-6 8-15 8s-14-2-15-8z" fill="#FFF8F0" stroke="#DCC6B1"/>
+            <path d="M47 22c9-2 10 10 0 10" stroke="#DCC6B1" stroke-width="3" fill="none"/>
+            <ellipse cx="30" cy="18" rx="18" ry="3" fill="#C98F5E"/>
+            <g fill="#F4A9B6"><use href="#fl" x="22" y="26" width="9" height="9"/><use href="#fl" x="31" y="28" width="7" height="7" fill="#F6C9A0"/></g>
+          </svg>
+        </div>
+        <div class="deco hide-sm" style="right:14px;top:14px;width:26px"><svg viewBox="0 0 40 40"><use href="#sp" x="0" y="6" width="24" height="24" fill="#EBC9A2"/><use href="#sp" x="26" y="0" width="12" height="12" fill="#F2DABD"/><use href="#sp" x="28" y="28" width="10" height="10" fill="#F2DABD"/></svg></div>
+        <h2><span class="e">🌙</span><a target="_blank" rel="noopener" href="https://app.notion.com/p/43411e18915681a984d6e6c9e7c0e23a">Rotina de Hoje</a></h2>
+        <div id="rotBody"></div>
+      </div>
+    </div>
+
+    <!-- ===== coluna direita ===== -->
+    <div class="col-right">
+      <div class="card white cnt">
+        <!-- folhas na borda -->
+        <div class="deco hide-sm" style="right:-26px;top:-2px;width:30px">
+          <svg viewBox="0 0 30 140">
+            <path d="M14 0C22 30 6 60 16 90s-4 40 2 50" stroke="#8DB17A" stroke-width="1.6" fill="none"/>
+            <g fill="#8DB17A"><use href="#lf" x="16" y="8" width="9" height="18" transform="rotate(45 20 17)"/><use href="#lf" x="4" y="34" width="9" height="18" transform="rotate(-45 8 43)"/><use href="#lf" x="15" y="62" width="9" height="18" transform="rotate(45 19 71)"/><use href="#lf" x="4" y="94" width="9" height="18" transform="rotate(-45 8 103)"/></g>
+            <g fill="#A9CB92"><use href="#lf" x="10" y="20" width="7" height="13" transform="rotate(-30 13 27)"/><use href="#lf" x="12" y="80" width="7" height="13" transform="rotate(30 15 87)"/></g>
+          </svg>
+        </div>
+        <div class="deco hide-sm" style="right:-18px;top:-26px;width:14px"><svg viewBox="0 0 24 24"><use href="#sp" width="24" height="24" fill="#EBC9A2"/></svg></div>
+        <h2><span class="e">📊</span><a target="_blank" rel="noopener" href="https://app.notion.com/p/93311e1891568352a6b901ebddf4cb52">Contador de Questões</a></h2>
+        <a class="tab" target="_blank" rel="noopener" href="https://app.notion.com/p/43411e18915681529f0ef0cc98b3bdda">☰ Questões</a>
+        <div class="cg" id="cg"></div>
+      </div>
+      <div class="sticky" style="right:-10px;bottom:-58px">you are doing great! ♡</div>
+      <div class="deco hide-sm" style="right:96px;bottom:-40px;width:16px"><svg viewBox="0 0 24 24"><use href="#sp" width="24" height="24" fill="#EBC9A2"/></svg></div>
+    </div>
+
+    <!-- ===== calendário ===== -->
+    <div class="card white cal">
+      <h2><span class="e">📅</span><span id="calTitle">Calendário</span></h2>
+      <div class="calh"><b id="calMonth"></b><div class="calnav"><button id="cPrev" title="mês anterior">‹</button><button class="t" id="cToday">Hoje</button><button id="cNext" title="próximo mês">›</button></div></div>
+      <div class="cgrid" id="cgrid"></div>
+      <!-- vaso grande no canto -->
+      <div class="deco hide-sm" style="right:-30px;bottom:-26px;width:76px">
+        <svg viewBox="0 0 80 100">
+          <path d="M18 62h44l-6 36H24z" fill="#D98E6B"/><rect x="15" y="56" width="50" height="9" rx="3" fill="#C77B58"/>
+          <path d="M30 76h20" stroke="#E9A988" stroke-width="2" stroke-linecap="round"/>
+          <g fill="#6E9E5A"><use href="#lf" x="30" y="0" width="16" height="40" transform="rotate(-8 38 40)"/><use href="#lf" x="40" y="6" width="15" height="38" transform="rotate(26 47 44)"/><use href="#lf" x="20" y="8" width="15" height="38" transform="rotate(-30 27 46)"/></g>
+          <g fill="#94BF7C"><use href="#lf" x="8" y="26" width="12" height="30" transform="rotate(-58 14 56)"/><use href="#lf" x="58" y="24" width="12" height="30" transform="rotate(58 64 54)"/><use href="#lf" x="34" y="18" width="11" height="30"/></g>
+          <use href="#fl" x="44" y="2" width="12" height="12" fill="#F6B7C1"/>
+        </svg>
+      </div>
+    </div>
+
+  </div>
+  <div class="foot" id="foot"></div>
+</div>
+
+<script>
+const D = __DATA__;
+const S = __SCHED__;
+const SNAP = "__SNAP__";
+const NB = "https://app.notion.com/p/";
+
+const pad = n => String(n).padStart(2, "0");
+const keyOf = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const parseKey = s => { const [y, m, d] = s.slice(0, 10).split("-").map(Number); return new Date(y, m - 1, d); };
+const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const DOW = ["domingo", "segunda", "terça", "quarta", "quinta", "sexta", "sábado"];
+const MES = ["Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho", "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro"];
+const now = new Date();
+const TK = keyOf(now);
+const daysBetween = (a, b) => Math.round((parseKey(b) - parseKey(a)) / 864e5);
+
+/* ---------- navegação ---------- */
+const NAV = [
+  ["acc11e189156838d9c9c8186cad5a8c6", "🌱", "study room", "🌿"],
+  ["43411e18915681ecacc5e2accf968831", "🎓", "UFSC 2028", "🎓"],
+  ["43411e189156811c81e8e9b83fb3d6f2", "☀️", "Missões", "✨"],
+  ["43411e18915681529f0ef0cc98b3bdda", "✍️", "Questões", "📊"],
+  ["43411e1891568171a058e32518d83b2d", "⏰", "Rotina 2027", "☕"],
+  ["f2c11e1891568291b82901ae61c6748b", "📆", "The Plan", "📅"],
+  ["f3c11e1891568247a2e901a9932d889d", "🧠", "The Brain", "🧠"],
+  ["93311e1891568352a6b901ebddf4cb52", "🌵", "Matérias", "📚"],
+  ["25411e1891568346b4c3815e3ced740b", "🍃", "Agenda", "🗒️"],
+  ["43511e189156805f9e2ec7167fd306c9", "🍀", "Anotações", "✍️"]
+];
+document.getElementById("nav").innerHTML = NAV.map(([id, i, t, e]) =>
+  `<li><span class="b">•</span><a target="_blank" rel="noopener" href="${NB + id}"><span class="i">${i}</span>${esc(t)}<span class="t">${e}</span></a></li>`).join("");
+
+/* ---------- missão de hoje ---------- */
+const STATUS = { "Feito": ["c-gr", "✅ Feito"], "Mínima": ["c-ye", "🌗 Mínima"], "Não fiz": ["c-re", "✖ Não fiz"] };
+function statusChip(s) { const [c, t] = STATUS[s] || ["c-or", "✏️ A fazer"]; return `<span class="chip ${c}">${t}</span>`; }
+function renderMissao() {
+  document.getElementById("misLink").href = NB + "43411e189156811c81e8e9b83fb3d6f2?v=43411e18915681bf9878000c4e5ac1cc";
+  let m = D.missoes.find(x => x.d === TK), when = "hoje";
+  if (!m) {
+    m = D.missoes.find(x => x.d > TK);
+    if (m) { const n = daysBetween(TK, m.d); when = n === 1 ? "amanhã" : `${DOW[parseKey(m.d).getDay()]}, ${parseKey(m.d).getDate()}/${pad(parseKey(m.d).getMonth() + 1)}`; }
+  }
+  const box = document.getElementById("mis");
+  if (!m) { box.innerHTML = `<div class="empty">Sem missões cadastradas daqui pra frente 🌿 Peça ao Claude as missões do próximo mês.</div>`; return; }
+  const lines = [];
+  if (/^Folga/.test(m.b1 || "")) {
+    lines.push(["Folga", `<span class="chip c-gr">🌿 descanso</span>`, m.b1]);
+  } else {
+    lines.push(["Bloco 1", statusChip(m.s), m.b1]);
+    if (m.b2 && m.b2 !== "Folga") lines.push(["Bloco 2", statusChip(m.s), m.b2]);
+    if (m.en) lines.push(["Inglês", `<span class="chip c-bl">📘 Diário</span>`, m.en]);
+    if (m.c && m.c !== "Folga") lines.push(["Corpo", `<span class="chip c-gr">🌿 cuidar</span>`, m.c]);
+  }
+  box.innerHTML =
+    `<div class="mt"><span class="when">${esc(when)}</span>${esc(m.m)}</div><ul>` +
+    lines.map(([h, chip, d]) => `<li><span class="st">✦</span><div><div class="lh">${h}${chip}</div><div class="ld" title="clique para ver tudo">${esc(d)}</div></div></li>`).join("") +
+    `<li><span class="st">✦</span><div><div class="lh">Observação: <span style="font-weight:400;color:#6F5D50">${esc(m.o || "anote à noite como foi o dia")}</span></div></div></li></ul>`;
+  box.querySelectorAll(".ld").forEach(el => el.addEventListener("click", () => el.classList.toggle("open")));
+}
+
+/* ---------- próximos dias ---------- */
+const TIPO = { "Redação": ["c-ye", "Redação ✍️"], "Simulado": ["c-re", "Simulado 📝"], "Tarefa": ["c-gy", "Tarefa ✅"], "Estudo": ["c-gr", "Estudo 📚"] };
+const ST2 = { "A fazer": "c-or", "Fazendo": "c-bl", "Feito": "c-gr" };
+function relDay(k) {
+  const n = daysBetween(TK, k), d = parseKey(k).getDay();
+  if (n === 0) return "Hoje"; if (n === 1) return "Amanhã";
+  return (d === 0 || d === 6 ? "Próximo " : "Próxima ") + DOW[d];
+}
+function linkify(t) {
+  if (!t) return "";
+  return esc(t).replace(/([a-z0-9-]+\.)+(br|org|com)(\/[^\s,]*)?/gi, m => `<a target="_blank" rel="noopener" href="https://${m.replace(/&amp;/g, "&")}">${m}</a>`);
+}
+function renderProx() {
+  const end = keyOf(addDays(parseKey(TK), 7));
+  const rows = D.agenda.filter(a => a[2] >= TK && a[2] <= end && a[4] !== "Feito").slice(0, 6);
+  const el = document.getElementById("prox");
+  if (!rows.length) { el.innerHTML = `<div class="empty">Nada marcado nos próximos 7 dias ✨</div>`; return; }
+  const narrow = el.clientWidth < 500;
+  el.innerHTML = `<table class="tbl"><colgroup><col><col style="width:${narrow ? 74 : 84}px"><col style="width:${narrow ? 96 : 104}px"><col style="width:${narrow ? 84 : 90}px">${narrow ? "" : '<col style="width:70px">'}</colgroup>
+  <thead><tr><th>Aa Nome</th><th>📅 Data</th><th>🏷️ Tipo</th><th>◎ Status</th>${narrow ? "" : "<th>≡ Tamanho</th>"}</tr></thead><tbody>` +
+    rows.map(([id, n, d, t, s, z, o]) => {
+      const [tc, tt] = TIPO[t] || ["c-gy", t || "—"];
+      return `<tr><td class="n"><a target="_blank" rel="noopener" href="${NB + id}">${esc(n)}</a>${o ? `<span class="ob">${linkify(o)}</span>` : ""}</td><td>${relDay(d)}</td>
+      <td><span class="chip ${tc}">${esc(tt)}</span></td><td><span class="chip ${ST2[s] || "c-or"}"><span class="dot"></span>${esc(s || "A fazer")}</span></td>
+      ${narrow ? "" : `<td>${esc(z || "—")}</td>`}</tr>`;
+    }).join("") + `</tbody></table>`;
+}
+
+/* ---------- rotina de hoje ---------- */
+function emo(t, a) {
+  const r = [[/Acordar/, "☀️"], [/Café/, "🍳"], [/Limpeza/, "🧹"], [/Louça/, "🧺"], [/Banho/, "🚿"], [/Almoço/, "🍽️"], [/Redação|Discursivas/, "✍️"],
+    [/Simulado|Missão de sábado/, "📝"], [/Correção/, "🔍"], [/Bloco/, "📐"], [/Pausa/, "☕"], [/Alongamento/, "🧘"], [/Caminhada/, "🚶‍♀️"], [/Vôlei/, "🏐"],
+    [/episódio/, "🎬"], [/Inglês/, "🇬🇧"], [/Opcional/, "🗓️"], [/Conteúdo/, "💜"], [/Cozinha/, "🍰"], [/Carreira/, "💻"], [/Livre/, "🌿"],
+    [/Fechar/, "🌙"], [/Leitura/, "📖"], [/Dormir/, "😴"]];
+  for (const [re, e] of r) if (re.test(t)) return e;
+  return "•";
+}
+function rotinaFor(k) {
+  if (D.special[k]) return D.special[k].map(([h, e, t, d, a, f]) => ({ h, e, t, d, a, f }));
+  const ph = S.find(p => k >= p.from && k <= p.to);
+  if (!ph) return null;
+  const m = D.missoes.find(x => x.d === k);
+  if (m && /^Folga/.test(m.b1 || "")) return [{ h: "", e: "🌿", t: m.m, d: "Dia de descanso. Aproveite, você merece!", a: "L" }];
+  const dow = (parseKey(k).getDay() + 6) % 7;
+  const out = [];
+  for (const [h, cells] of ph.rows) {
+    const c = cells.length === 3 && typeof cells[0] === "string" ? cells : cells[dow]; if (!c) continue;
+    const [a, t, slot] = c;
+    let d = slot && m ? (m[slot] || "") : "";
+    if (d === "Folga") continue;
+    out.push({ h, e: emo(t, a), t, d, a });
+  }
+  out.phase = ph.name;
+  return out;
+}
+const toMin = h => { if (!h) return -1; const [a, b] = h.split(":").map(Number); return (a < 5 ? a + 24 : a) * 60 + b; };
+function renderRot() {
+  const el = document.getElementById("rotBody");
+  const items = rotinaFor(TK);
+  if (!items || !items.length) { el.innerHTML = `<div class="empty">Sem rotina cadastrada para hoje 🌿</div>`; return; }
+  const nm = (now.getHours() < 5 ? now.getHours() + 24 : now.getHours()) * 60 + now.getMinutes();
+  let first = items.findIndex(x => toMin(x.h) + 30 >= nm);
+  if (first < 0) first = Math.max(0, items.length - 2);
+  const show = new Set([first, first + 1, first + 2].filter(i => i < items.length));
+  el.innerHTML = (items.phase ? `<div class="ph">${esc(items.phase)}</div>` : "") + `<ul>` + items.map((x, i) => {
+    const cls = [show.has(i) ? "" : "all", (x.f || toMin(x.h) + 30 < nm) ? "done" : "", i === first ? "now" : ""].join(" ");
+    return `<li class="${cls}"><div class="rh">${x.h ? esc(x.h) + " — " : ""}${esc(x.t)} ${x.e}</div>${x.d ? `<div class="rd">${esc(x.d)}</div>` : ""}</li>`;
+  }).join("") + `</ul>` + (items.length > show.size ? `<button class="more" id="rotMore">ver o dia todo ▾</button>` : "");
+  const b = document.getElementById("rotMore");
+  if (b) b.onclick = () => { const r = document.getElementById("rot"); r.classList.toggle("open"); b.textContent = r.classList.contains("open") ? "mostrar só o próximo ▴" : "ver o dia todo ▾"; };
+}
+
+/* ---------- contador ---------- */
+function renderCnt() {
+  document.getElementById("cg").innerHTML = D.materias.map(([id, n, i, meta, f]) => {
+    const p = meta ? Math.min(100, Math.round(f / meta * 100)) : 0, full = Math.floor(p / 10);
+    return `<a class="mc" target="_blank" rel="noopener" href="${NB + id}"><div class="nm">${i} ${esc(n)}</div>
+      <div class="k">Meta: ${meta}</div><div class="k">Feitas: ${f}</div>
+      <div class="sq">${Array.from({ length: 10 }, (_, j) => `<i class="${j < full ? "f" : ""}"></i>`).join("")}<span>${p}%</span></div></a>`;
+  }).join("");
+}
+
+/* ---------- calendário ---------- */
+let calOff = 0;
+function evKey(d) { return d.length > 10 ? keyOf(new Date(d)) : d; }
+function renderCal() {
+  const base = new Date(now.getFullYear(), now.getMonth() + calOff, 1);
+  const y = base.getFullYear(), mo = base.getMonth();
+  document.getElementById("calTitle").textContent = `Calendário: ${MES[mo]} ${y}`;
+  document.getElementById("calMonth").textContent = `${MES[mo]} ${y}`;
+  const start = addDays(base, -((base.getDay() + 6) % 7));
+  const last = new Date(y, mo + 1, 0);
+  const end = addDays(last, 6 - ((last.getDay() + 6) % 7));
+  const byDay = {};
+  D.agenda.forEach(a => { const k = evKey(a[2]); (byDay[k] = byDay[k] || []).push(a); });
+  let h = ["Seg", "Ter", "Qua", "Qui", "Sex", "Sáb", "Dom"].map(w => `<div class="wd">${w}</div>`).join("");
+  for (let d = new Date(start); d <= end; d = addDays(d, 1)) {
+    const k = keyOf(d), ev = byDay[k] || [];
+    const cls = ["cday", d.getMonth() !== mo ? "out" : "", k === TK ? "today" : ""].join(" ");
+    h += `<div class="${cls}"><div class="dn"><span>${d.getDate()}</span></div>` +
+      ev.slice(0, 2).map(([id, n, , t]) => `<a class="ev ${esc(t)}" target="_blank" rel="noopener" href="${NB + id}" title="${esc(n)}">${esc(n)}</a>`).join("") +
+      (ev.length > 2 ? `<div class="mo">+${ev.length - 2}</div>` : "") + `</div>`;
+  }
+  document.getElementById("cgrid").innerHTML = h;
+}
+document.getElementById("cPrev").onclick = () => { calOff--; renderCal(); };
+document.getElementById("cNext").onclick = () => { calOff++; renderCal(); };
+document.getElementById("cToday").onclick = () => { calOff = 0; renderCal(); };
+
+/* ---------- som (pomodoro + lofi) ---------- */
+let AC = null;
+function ac() { if (!AC) { const C = window.AudioContext || window.webkitAudioContext; AC = new C(); } if (AC.state === "suspended") AC.resume(); return AC; }
+function chime() {
+  try {
+    const c = ac(), t = c.currentTime;
+    [[784, 0], [1047, .18], [1319, .36]].forEach(([f, dt]) => {
+      const o = c.createOscillator(), g = c.createGain(); o.type = "sine"; o.frequency.value = f;
+      g.gain.setValueAtTime(0.0001, t + dt); g.gain.exponentialRampToValueAtTime(0.25, t + dt + .02); g.gain.exponentialRampToValueAtTime(0.0001, t + dt + 1.4);
+      o.connect(g).connect(c.destination); o.start(t + dt); o.stop(t + dt + 1.5);
+    });
+  } catch (e) {}
+}
+
+/* ---------- pomodoro ---------- */
+const P = { s: 25, b: 5, mode: "Session", rem: 25 * 60, run: false, endAt: 0 };
+const PLAY = '<path d="M3 1.5l9 5.5-9 5.5z" fill="#3B2A20"/>', PAUSE = '<rect x="2.5" y="1.5" width="3.2" height="11" rx="1" fill="#3B2A20"/><rect x="8.3" y="1.5" width="3.2" height="11" rx="1" fill="#3B2A20"/>';
+const fmt = s => `${pad(Math.floor(s / 60))}:${pad(s % 60)}`;
+function pDraw() {
+  document.getElementById("screen").textContent = fmt(P.rem);
+  document.getElementById("mode").textContent = P.mode;
+  document.getElementById("bLen").textContent = P.b;
+  document.getElementById("sLen").textContent = P.s;
+  document.getElementById("pomoTitle").textContent = fmt(P.s * 60);
+  document.getElementById("pIcon").innerHTML = P.run ? PAUSE : PLAY;
+  document.getElementById("pomo").classList.toggle("running", P.run);
+}
+document.getElementById("pPlay").onclick = () => {
+  ac();
+  if (P.run) { P.rem = Math.max(0, Math.round((P.endAt - Date.now()) / 1000)); P.run = false; }
+  else { P.endAt = Date.now() + P.rem * 1000; P.run = true; }
+  pDraw();
+};
+document.getElementById("pReset").onclick = () => { P.run = false; P.mode = "Session"; P.rem = P.s * 60; pDraw(); };
+document.querySelectorAll(".len button").forEach(b => b.onclick = () => {
+  const k = b.dataset.k, d = +b.dataset.d; P[k] = Math.min(60, Math.max(1, P[k] + d));
+  if (!P.run && ((k === "s" && P.mode === "Session") || (k === "b" && P.mode === "Break"))) P.rem = P[k] * 60;
+  pDraw();
+});
+setInterval(() => {
+  if (!P.run) return;
+  P.rem = Math.max(0, Math.round((P.endAt - Date.now()) / 1000));
+  if (P.rem === 0) { chime(); P.mode = P.mode === "Session" ? "Break" : "Session"; P.rem = (P.mode === "Session" ? P.s : P.b) * 60; P.endAt = Date.now() + P.rem * 1000; }
+  pDraw();
+}, 250);
+document.getElementById("focusCheck").onclick = e => e.currentTarget.classList.toggle("off");
+
+/* ---------- lofi (música gerada ao vivo, sem internet) ---------- */
+const L = { on: false, vol: .6, step: 0, bar: 0, next: 0, timer: null, played: 0, last: 0 };
+const PROG = [
+  [[53, 57, 60, 64], [52, 55, 59, 62], [50, 53, 57, 60], [48, 52, 55, 59]],
+  [[50, 53, 57, 60, 64], [55, 59, 62, 65], [48, 52, 55, 59, 62], [45, 52, 55, 60]]
+];
+const PENTA = [72, 74, 76, 79, 81, 84];
+const mf = m => 440 * Math.pow(2, (m - 69) / 12);
+function lofiInit() {
+  const c = ac();
+  if (L.master) return;
+  L.master = c.createGain(); L.master.gain.value = L.vol * .55;
+  const lp = c.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 3400;
+  const comp = c.createDynamicsCompressor(); comp.threshold.value = -20; comp.ratio.value = 3;
+  L.master.connect(lp); lp.connect(comp); comp.connect(c.destination);
+  const n = c.createBuffer(1, c.sampleRate, c.sampleRate), nd = n.getChannelData(0);
+  for (let i = 0; i < nd.length; i++) nd[i] = Math.random() * 2 - 1;
+  L.noise = n;
+  const cr = c.createBuffer(1, c.sampleRate * 4, c.sampleRate), cd = cr.getChannelData(0);
+  for (let i = 0; i < cd.length; i++) { cd[i] = (Math.random() * 2 - 1) * .01; if (Math.random() < .0005) cd[i] += (Math.random() * 2 - 1) * .55; }
+  L.crBuf = cr;
+  L.wow = c.createOscillator(); L.wow.frequency.value = .35; L.wowG = c.createGain(); L.wowG.gain.value = 7; L.wow.connect(L.wowG); L.wow.start();
+}
+function keyNote(m, t, dur, v) {
+  const c = AC, f = mf(m), o1 = c.createOscillator(), o2 = c.createOscillator(), g = c.createGain(), g2 = c.createGain(), fl = c.createBiquadFilter();
+  o1.type = "triangle"; o1.frequency.value = f; o2.type = "sine"; o2.frequency.value = f * 2; g2.gain.value = .25;
+  L.wowG.connect(o1.detune); L.wowG.connect(o2.detune);
+  fl.type = "lowpass"; fl.frequency.value = 1500; fl.Q.value = .4;
+  g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(v, t + .02); g.gain.exponentialRampToValueAtTime(v * .35, t + .7); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+  o1.connect(fl); o2.connect(g2); g2.connect(fl); fl.connect(g); g.connect(L.master);
+  o1.start(t); o2.start(t); o1.stop(t + dur + .05); o2.stop(t + dur + .05);
+}
+function bass(m, t, dur) {
+  const c = AC, o = c.createOscillator(), g = c.createGain(); o.type = "sine"; o.frequency.value = mf(m);
+  g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.32, t + .03); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+  o.connect(g).connect(L.master); o.start(t); o.stop(t + dur + .05);
+}
+function kick(t) {
+  const c = AC, o = c.createOscillator(), g = c.createGain(); o.frequency.setValueAtTime(115, t); o.frequency.exponentialRampToValueAtTime(42, t + .14);
+  g.gain.setValueAtTime(.75, t); g.gain.exponentialRampToValueAtTime(.0001, t + .42); o.connect(g).connect(L.master); o.start(t); o.stop(t + .45);
+}
+function noiseHit(t, type, freq, v, dur) {
+  const c = AC, s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain();
+  s.buffer = L.noise; f.type = type; f.frequency.value = freq; g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+  s.connect(f).connect(g).connect(L.master); s.start(t, Math.random() * .5); s.stop(t + dur + .02);
+}
+function melody(t) {
+  const c = AC, o = c.createOscillator(), g = c.createGain(), vib = c.createOscillator(), vg = c.createGain();
+  o.type = "sine"; o.frequency.value = mf(PENTA[Math.floor(Math.random() * PENTA.length)]);
+  vib.frequency.value = 5; vg.gain.value = 4; vib.connect(vg).connect(o.detune);
+  g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.07, t + .05); g.gain.exponentialRampToValueAtTime(.0001, t + 1.1);
+  o.connect(g).connect(L.master); o.start(t); vib.start(t); o.stop(t + 1.2); vib.stop(t + 1.2);
+}
+const SPB = 60 / 72, STEP = SPB / 2;
+function sched() {
+  while (L.next < AC.currentTime + .15) {
+    const s = L.step % 8, t = L.next + (s % 2 ? STEP * .17 : 0);
+    const prog = PROG[Math.floor(L.bar / 8) % 2], ch = prog[L.bar % 4];
+    if (s === 0) { ch.forEach((m, i) => keyNote(m, t + i * .025, 3.2, .085)); bass(ch[0] - 12, t, 1.4); kick(t); }
+    if (s === 3) kick(t);
+    if (s === 4) bass(ch[0] - 12 + (Math.random() < .5 ? 7 : 0), t, 1.1);
+    if (s === 5 && Math.random() < .55) ch.slice(1).forEach((m, i) => keyNote(m, t + i * .02, 1.6, .05));
+    if (s === 2 || s === 6) { noiseHit(t, "bandpass", 1800, .16, .16); }
+    noiseHit(t, "highpass", 7800, s % 2 ? .025 : .045, .05);
+    if (s % 2 === 0 && Math.random() < .22) melody(t);
+    L.next += STEP; L.step++; if (L.step % 8 === 0) L.bar++;
+  }
+}
+function lofiPlay() {
+  lofiInit();
+  L.on = true; L.next = AC.currentTime + .08; L.last = performance.now();
+  L.cr = AC.createBufferSource(); L.cr.buffer = L.crBuf; L.cr.loop = true;
+  const hp = AC.createBiquadFilter(); hp.type = "highpass"; hp.frequency.value = 700; const g = AC.createGain(); g.gain.value = .5;
+  L.cr.connect(hp).connect(g).connect(L.master); L.cr.start();
+  L.timer = setInterval(sched, 30);
+}
+function lofiStop() { L.on = false; clearInterval(L.timer); try { L.cr.stop(); } catch (e) {} }
+document.getElementById("lPlay").onclick = () => {
+  if (L.on) lofiStop(); else lofiPlay();
+  document.getElementById("lIcon").innerHTML = L.on ? '<rect x="2" y="1.5" width="3" height="9" rx="1" fill="#fff"/><rect x="7" y="1.5" width="3" height="9" rx="1" fill="#fff"/>' : '<path d="M2.5 1l8 5-8 5z" fill="#fff"/>';
+  document.getElementById("lofi").classList.toggle("playing", L.on);
+};
+document.getElementById("lVol").oninput = e => { L.vol = e.target.value / 100; if (L.master) L.master.gain.setTargetAtTime(L.vol * .55, AC.currentTime, .05); };
+setInterval(() => {
+  if (L.on) { const t = performance.now(); L.played += (t - L.last) / 1000; L.last = t; }
+  const p = L.played % 245;
+  document.getElementById("lTime").textContent = `${Math.floor(p / 60)}:${pad(Math.floor(p % 60))} / 4:05`;
+  document.getElementById("lBar").style.width = (p / 245 * 100) + "%";
+}, 500);
+
+/* ---------- início ---------- */
+renderMissao(); renderProx(); renderRot(); renderCnt(); renderCal(); pDraw();
+/* ---------- seções separadas (um bloco do Notion para cada) ---------- */
+const SEC = "__SEC__".startsWith("__") ? (new URLSearchParams(location.search).get("s") || "") : "__SEC__";
+const SECS = {
+  cabecalho: ["#head", 1200, "8px 0 0 0"],
+  navegacao: [".nav", 241, "30px 30px 30px 50px"],
+  pomodoro: ["#pomo", 241, "30px 30px 34px 46px"],
+  lofi: ["#lofi", 241, "12px 30px 18px 46px"],
+  missao: [".mis", 573, "16px 30px 18px 24px"],
+  proximos: ["#proxCard", 573, "12px 24px 14px 24px"],
+  rotina: ["#rot", 573, "12px 30px 32px 40px"],
+  contador: [".col-right", 264, "34px 34px 70px 26px"],
+  calendario: [".cal", 859, "12px 40px 34px 20px"]
+};
+let SOLO = null;
+if (SECS[SEC]) {
+  const [sel, w, pad] = SECS[SEC];
+  const el = document.querySelector(sel);
+  SOLO = document.createElement("div");
+  SOLO.id = "solo";
+  SOLO.style.cssText = `width:${w + 0}px;padding:${pad};box-sizing:content-box;position:relative`;
+  el.style.width = "100%";
+  SOLO.appendChild(el);
+  document.getElementById("wrap").style.display = "none";
+  document.body.style.width = "auto";
+  document.body.style.display = "flex";
+  document.body.style.justifyContent = "center";
+  document.body.appendChild(SOLO);
+  document.title = "The Classroom · " + SEC;
+  renderProx();
+}
+/* cabe inteiro no bloco do Notion, sem rolagem */
+function fitZoom() {
+  const W = document.documentElement.clientWidth, H = window.innerHeight;
+  if (SOLO) {
+    SOLO.style.zoom = 1;
+    const w = SOLO.offsetWidth, h = SOLO.offsetHeight;
+    SOLO.style.zoom = Math.max(0.2, Math.min(W / w, H / h, 2));
+    return;
+  }
+  const b = document.body;
+  b.style.zoom = 1;
+  const h = b.scrollHeight;
+  b.style.zoom = Math.max(0.2, Math.min(W / 1200, H / h, 1.8));
+}
+fitZoom();
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitZoom);
+document.addEventListener("click", () => setTimeout(fitZoom, 30));
+let rzT; window.addEventListener("resize", () => { clearTimeout(rzT); rzT = setTimeout(fitZoom, 60); });
+document.getElementById("foot").textContent = `⋆ dados do Notion de ${SNAP} · para atualizar o painel, peça ao Claude ⋆`;
+</script>
+</body>
+</html>
