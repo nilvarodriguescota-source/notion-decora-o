@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pomodoro</title>
+<style>
+@font-face{font-family:"PF";src:url(data:font/woff2;base64,__PF__) format("woff2");font-weight:700;font-style:italic}
+@font-face{font-family:"DM";src:url(data:font/woff2;base64,__DM__) format("woff2");font-weight:500}
+@font-face{font-family:"NU";src:url(data:font/woff2;base64,__NU4__) format("woff2");font-weight:400}
+@font-face{font-family:"NU";src:url(data:font/woff2;base64,__NU7__) format("woff2");font-weight:700}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:transparent}
+body{font-family:"NU",ui-rounded,"Segoe UI",system-ui,sans-serif;color:#3B2A20;-webkit-font-smoothing:antialiased}
+#stage{position:absolute;left:50%;top:0;width:300px;height:380px;transform-origin:top center}
+.abs{position:absolute}
+.callout{left:12px;top:6px;width:284px;height:341px;background:#FBEBDE;border-radius:10px}
+.head{left:28px;top:20px;font-family:"PF",Georgia,serif;font-weight:700;font-style:italic;font-size:19px;letter-spacing:.2px;white-space:nowrap;display:flex;align-items:center;gap:7px}
+.head .em{font-style:normal;font-size:17px}
+.card{left:28px;top:56px;width:238px;background:#FFFAF3;border:2px solid #3B2A20;border-radius:16px;box-shadow:3px 4px 0 rgba(59,42,32,.13);padding:13px 13px 12px;display:flex;flex-direction:column;gap:10px}
+.screen{height:66px;border:2px solid #3B2A20;border-radius:12px;background:#fff;display:grid;place-items:center;font-family:"DM",ui-monospace,Menlo,monospace;font-weight:500;font-size:44px;letter-spacing:1px;line-height:1;transition:color .3s}
+.run .screen{color:#B85F3A}
+.brk .screen{color:#5E8C4E}
+.row{display:flex;align-items:center;gap:8px}
+.mode{flex:1;height:30px;border:2px solid #3B2A20;border-radius:10px;background:#fff;display:grid;place-items:center;font-weight:700;font-size:14px;cursor:pointer;user-select:none}
+.btn{flex:none;width:32px;height:32px;border-radius:50%;border:2px solid #3B2A20;background:#fff;display:grid;place-items:center;cursor:pointer;transition:transform .08s,background .15s}
+.btn:hover,.ar button:hover,.mode:hover{background:#FFF1E6}
+.btn:active,.ar button:active{transform:scale(.92)}
+.btn svg{width:14px;height:14px}
+.lens{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.len{border:2px solid #3B2A20;border-radius:12px;background:#fff;text-align:center;padding:6px 2px 7px}
+.len small{display:block;font-size:11.5px;font-weight:700;line-height:1.2}
+.len b{display:block;font-family:"DM",ui-monospace,Menlo,monospace;font-weight:500;font-size:22px;line-height:1.25}
+.ar{display:flex;justify-content:center;gap:7px;margin-top:2px}
+.ar button{width:22px;height:22px;border-radius:50%;border:1.6px solid #3B2A20;background:#fff;display:grid;place-items:center;cursor:pointer;transition:transform .08s,background .15s}
+.ar svg{width:9px;height:9px}
+.chk{display:flex;align-items:flex-start;gap:7px;font-size:12px;line-height:1.3;cursor:pointer;user-select:none;color:#4A3628;margin-top:1px}
+.chk i{flex:none;width:16px;height:16px;margin-top:1px;border-radius:4px;border:1.6px solid #6E9E5A;background:#7DA86A;display:grid;place-items:center}
+.chk i svg{width:10px;height:10px}
+.chk.off i{background:#fff}
+.chk.off i svg{opacity:0}
+svg.deco{position:absolute;overflow:visible;pointer-events:none}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="abs callout"></div>
+
+  <!-- fita de cima -->
+  <svg class="deco" style="left:214px;top:0" width="80" height="26" viewBox="0 0 80 26"><defs><pattern id="st1" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#F7D9CF"/><rect width="4" height="8" fill="#EFC0B3"/></pattern></defs><g transform="rotate(8 40 13)" opacity=".9"><path d="M3 6l3-3 3 3 3-3h56l3 3 3-3 3 3v14l-3 3-3-3-3 3H12l-3-3-3 3-3-3z" fill="url(#st1)"/></g></svg>
+
+  <div class="abs head"><span class="em">⏰</span><span id="head">Pomodoro 25:00</span></div>
+
+  <div class="abs card" id="card">
+    <div class="screen" id="screen">25:00</div>
+    <div class="row">
+      <div class="mode" id="mode" title="trocar Session / Break">Session</div>
+      <button class="btn" id="play" title="iniciar / pausar"><svg viewBox="0 0 14 14" id="ico"></svg></button>
+      <button class="btn" id="reset" title="reiniciar"><svg viewBox="0 0 16 16"><path d="M13.2 8.6A5.3 5.3 0 1 1 11.6 4.2" stroke="#3B2A20" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M12.4 1.2v3.6H8.8" stroke="#3B2A20" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </div>
+    <div class="lens">
+      <div class="len"><small>Break Length</small><b id="bL">5</b><div class="ar"><button data-k="b" data-d="1" title="+1 min"><svg viewBox="0 0 10 10"><path d="M1.5 7L5 3l3.5 4z" fill="#3B2A20"/></svg></button><button data-k="b" data-d="-1" title="-1 min"><svg viewBox="0 0 10 10"><path d="M1.5 3L5 7l3.5-4z" fill="#3B2A20"/></svg></button></div></div>
+      <div class="len"><small>Session Length</small><b id="sL">25</b><div class="ar"><button data-k="s" data-d="1" title="+1 min"><svg viewBox="0 0 10 10"><path d="M1.5 7L5 3l3.5 4z" fill="#3B2A20"/></svg></button><button data-k="s" data-d="-1" title="-1 min"><svg viewBox="0 0 10 10"><path d="M1.5 3L5 7l3.5-4z" fill="#3B2A20"/></svg></button></div></div>
+    </div>
+    <div class="chk" id="chk"><i><svg viewBox="0 0 10 10"><path d="M1.8 5.2l2.2 2.2 4.2-4.8" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>where focus goes, energy flows ✨</span></div>
+  </div>
+
+  <!-- gatinho dormindo em cima do card -->
+  <svg class="deco" style="left:196px;top:23px" width="78" height="38" viewBox="0 0 78 38">
+    <path d="M60 27c9 0 14 4 12 8-1 2-5 2-7 0" stroke="#A9A19A" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path d="M8 36c-4-12 9-22 30-22s32 7 32 17c0 5-5 7-31 7S10 39 8 36z" fill="#BEB7B0"/>
+    <path d="M30 20c6-2 14-2 20 0" stroke="#A9A19A" stroke-width="2" fill="none" stroke-linecap="round" opacity=".7"/>
+    <path d="M40 18c5-1 10 0 14 2" stroke="#A9A19A" stroke-width="2" fill="none" stroke-linecap="round" opacity=".6"/>
+    <circle cx="19" cy="24" r="12" fill="#CAC4BE"/>
+    <path d="M8.5 18l1.5-11 8 6.5zM29.5 18l-1.5-11-8 6.5z" fill="#CAC4BE"/>
+    <path d="M10.8 11.5l.8-2.8 2.8 2.4zM27.2 11.5l-.8-2.8-2.8 2.4z" fill="#F2C4C4"/>
+    <path d="M12.5 24q2.6 2.6 5.2 0M20.3 24q2.6 2.6 5.2 0" stroke="#5A4E46" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+    <ellipse cx="19" cy="28.2" rx="1.3" ry=".9" fill="#E79A9A"/>
+    <path d="M14 36c0-3 3-4 5-4s4 1 4 4" fill="#D3CEC8"/>
+    <text x="34" y="8" font-size="9" fill="#9C8A7C" font-family="Georgia,serif" font-style="italic">z</text>
+    <text x="41" y="2" font-size="7" fill="#9C8A7C" font-family="Georgia,serif" font-style="italic">z</text>
+  </svg>
+
+  <!-- cogumelos à direita -->
+  <svg class="deco" style="left:262px;top:279px" width="40" height="46" viewBox="0 0 40 46">
+    <path d="M14 22h8v19c0 2.5-8 2.5-8 0z" fill="#F3E4CF"/>
+    <path d="M2 24C2 11 10 4 18 4s16 7 16 20z" fill="#D9584A"/>
+    <path d="M2 24h32" stroke="#B9463A" stroke-width="1.2" opacity=".5"/>
+    <circle cx="10" cy="15" r="2.4" fill="#FFF3E6"/><circle cx="19" cy="9.5" r="1.9" fill="#FFF3E6"/><circle cx="25" cy="17" r="2.2" fill="#FFF3E6"/><circle cx="16" cy="19" r="1.3" fill="#FFF3E6"/>
+    <path d="M30 33h5v8c0 1.6-5 1.6-5 0z" fill="#F3E4CF"/>
+    <path d="M26 34c0-5 3.4-8.5 6.5-8.5S39 29 39 34z" fill="#E2725A"/>
+    <circle cx="31" cy="30" r="1.2" fill="#FFF3E6"/>
+    <path d="M4 42c-2-4 0-7 2-8M8 42c0-3 1-5 3-6" stroke="#8DB17A" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+  </svg>
+
+  <!-- fita de baixo -->
+  <svg class="deco" style="left:226px;top:331px" width="74" height="26" viewBox="0 0 74 26"><defs><pattern id="st2" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#F7D9CF"/><rect width="4" height="8" fill="#EFC0B3"/></pattern></defs><g transform="rotate(-9 37 13)" opacity=".9"><path d="M3 6l3-3 3 3 3-3h50l3 3 3-3 3 3v14l-3 3-3-3-3 3H12l-3-3-3 3-3-3z" fill="url(#st2)"/></g></svg>
+
+  <!-- vasinho à esquerda -->
+  <svg class="deco" style="left:0;top:299px" width="58" height="80" viewBox="0 0 58 80">
+    <g fill="#6F9C5C"><path d="M27 52C16 40 16 22 22 10c7 12 9 28 5 42z"/><path d="M30 52c2-15 10-27 22-31-3 13-11 25-22 31z"/></g>
+    <g fill="#9CC584"><path d="M26 54C15 50 6 40 4 28c11 3 19 13 22 26z"/><path d="M31 54c6-8 14-12 22-11-5 7-13 11-22 11z"/><path d="M28 52c-1-12 3-24 10-32 2 11-2 23-10 32z"/></g>
+    <rect x="9" y="50" width="38" height="8" rx="2.5" fill="#C77B58"/>
+    <path d="M12 57h32l-4 21H16z" fill="#D98E6B"/>
+    <path d="M17 62h20" stroke="#E7A88A" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+  </svg>
+</div>
+
+<script>
+(function () {
+  const $ = id => document.getElementById(id);
+  const pad = n => String(n).padStart(2, "0");
+  const fmt = s => pad(Math.floor(s / 60)) + ":" + pad(s % 60);
+  const KEY = "classroom-pomodoro-v1";
+  const PLAY = '<path d="M4 1.8l8.2 5.2L4 12.2z" fill="#3B2A20"/>';
+  const PAUSE = '<rect x="3" y="2" width="3" height="10" rx="1" fill="#3B2A20"/><rect x="8" y="2" width="3" height="10" rx="1" fill="#3B2A20"/>';
+  let P = { s: 25, b: 5, mode: "Session", rem: 1500, run: false, end: 0, chk: true };
+  try { const saved = JSON.parse(localStorage.getItem(KEY) || "null"); if (saved) P = Object.assign(P, saved); } catch (e) {}
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(P)); } catch (e) {} };
+
+  let AC = null;
+  const audio = () => { try { if (!AC) AC = new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === "suspended") AC.resume(); } catch (e) {} };
+  function chime() {
+    try {
+      audio(); const t = AC.currentTime;
+      [0, 1.6, 3.2].forEach(r => [[784, 0], [1047, .18], [1319, .36]].forEach(([f, d]) => {
+        const o = AC.createOscillator(), g = AC.createGain(); o.type = "sine"; o.frequency.value = f;
+        g.gain.setValueAtTime(.0001, t + r + d); g.gain.exponentialRampToValueAtTime(.22, t + r + d + .02); g.gain.exponentialRampToValueAtTime(.0001, t + r + d + 1.3);
+        o.connect(g).connect(AC.destination); o.start(t + r + d); o.stop(t + r + d + 1.4);
+      }));
+    } catch (e) {}
+  }
+
+  function fit() {
+    const s = Math.min(window.innerWidth / 300, window.innerHeight / 380);
+    $("stage").style.transform = "translateX(-50%) scale(" + s + ")";
+  }
+  function draw() {
+    $("screen").textContent = fmt(P.rem);
+    $("head").textContent = "Pomodoro " + fmt(P.rem);
+    $("mode").textContent = P.mode;
+    $("bL").textContent = P.b; $("sL").textContent = P.s;
+    $("ico").innerHTML = P.run ? PAUSE : PLAY;
+    $("card").className = "abs card" + (P.run ? " run" : "") + (P.mode === "Break" ? " brk" : "");
+    $("chk").className = "chk" + (P.chk ? "" : " off");
+  }
+  function tick() {
+    if (!P.run) return;
+    P.rem = Math.max(0, Math.ceil((P.end - Date.now()) / 1000));
+    if (P.rem === 0) {
+      chime();
+      P.mode = P.mode === "Session" ? "Break" : "Session";
+      P.rem = (P.mode === "Session" ? P.s : P.b) * 60;
+      P.end = Date.now() + P.rem * 1000;
+      save();
+    }
+    draw();
+  }
+  // retoma se a página foi recarregada no meio de um ciclo
+  if (P.run && P.end && Date.now() > P.end) { P.run = false; P.rem = (P.mode === "Session" ? P.s : P.b) * 60; }
+
+  $("play").onclick = () => {
+    audio();
+    if (P.run) { P.rem = Math.max(0, Math.ceil((P.end - Date.now()) / 1000)); P.run = false; }
+    else { P.end = Date.now() + P.rem * 1000; P.run = true; }
+    save(); draw();
+  };
+  $("reset").onclick = () => { P.run = false; P.mode = "Session"; P.rem = P.s * 60; save(); draw(); };
+  $("mode").onclick = () => { P.run = false; P.mode = P.mode === "Session" ? "Break" : "Session"; P.rem = (P.mode === "Session" ? P.s : P.b) * 60; save(); draw(); };
+  document.querySelectorAll(".ar button").forEach(b => b.onclick = () => {
+    const k = b.dataset.k; P[k] = Math.min(90, Math.max(1, P[k] + Number(b.dataset.d)));
+    if (!P.run && ((k === "s" && P.mode === "Session") || (k === "b" && P.mode === "Break"))) P.rem = P[k] * 60;
+    save(); draw();
+  });
+  $("chk").onclick = () => { P.chk = !P.chk; save(); draw(); };
+
+  window.addEventListener("resize", fit);
+  fit(); draw(); setInterval(tick, 250);
+})();
+</script>
+</body>
+</html>
