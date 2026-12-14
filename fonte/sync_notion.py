@@ -178,12 +178,12 @@ def main():
             print(f"ok: {nome} ({len(dados[chave])})")
         except Exception as e:  # mantém os dados antigos desse banco
             erros += 1
-            print(f"AVISO: não consegui ler {nome}: {e}", file=sys.stderr)
+            print(f"::warning::não consegui ler {nome}: {e}")
     novo = json.dumps(dados, ensure_ascii=False, indent=1, sort_keys=True)
     with open(ARQ, "w", encoding="utf-8") as f:
         f.write(novo + "\n")
     if erros == len(BANCOS):
-        print("Nenhum banco foi lido. Confira a chave e o acesso da integração.", file=sys.stderr)
+        print("::error::Nenhum banco foi lido. Confira a chave e o acesso da integração.")
         return 1
     return 0
 
