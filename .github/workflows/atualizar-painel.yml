@@ -4,6 +4,9 @@ on:
   schedule:
     - cron: "*/10 * * * *"   # a cada 10 minutos (o GitHub pode atrasar um pouco)
   workflow_dispatch:          # botão "Run workflow" para atualizar na hora
+  push:                       # roda também quando o código do painel muda
+    branches: [main]
+    paths: ["fonte/**", ".github/workflows/**"]
 
 permissions:
   contents: write
@@ -21,6 +24,16 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+
+      - name: Conferir a chave do Notion
+        if: github.event_name != 'schedule'
+        env:
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+        run: |
+          if [ -z "$NOTION_TOKEN" ]; then
+            echo "::error::Falta o segredo NOTION_TOKEN em Settings > Secrets and variables > Actions"
+            exit 1
+          fi
 
       - name: Ler os bancos do Notion
         env:
